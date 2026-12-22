@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Apply the saved theme BEFORE the page paints (prevents a dark/light flash).
+       Default is dark. To follow the visitor's system theme instead, change 'dark' below to:
+       (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') -->
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+  </script>
+
+  <!-- SEO + social sharing: replace yourdomain.com and the text with your own -->
+  <title>"Philip – Creative Designer" </title>
+  <meta name="description" content="Freelance web designer and developer creating fast, beautiful, responsive websites. View my work and get in touch." />
+  <link rel="canonical" href="https://yourdomain.com/" />
+  <meta name="theme-color" content="#141414" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Philip – Creative Designer" />
+  <meta property="og:description" content="Fast, beautiful, responsive websites. View my work and get in touch." />
+  <meta property="og:image" content="https://yourdomain.com/images/og.png" />
+  <meta property="og:url" content="https://yourdomain.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+ <link rel="icon" href="images/logo.png" type="image/png" />
+  <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "Person", "name": "Philip", "jobTitle": "Creative Designer", "url": "https://yourdomain.com/" }
+  </script>
+
+  <!-- Analytics (optional): remove the comment marks and put your domain.
+  <script defer data-domain="yourdomain.com" src="https://plausible.io/js/script.js"></script> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Logo drawn once, reused everywhere with <use> (so it follows the theme colour) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 32 32"><path d="M11 2h10a2 2 0 0 1 2 2v6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6v6a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2v-6H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h6V4a2 2 0 0 1 2-2z"/></symbol>
+  </svg>
+
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="preloader" aria-hidden="true"><img class="logo" src="images/logo.png" alt="" /></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ============ 1. NAVBAR ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Home"><img class="logo" src="images/logo.png" alt="" /></a>
+      <nav class="nav__links" id="nav-links" aria-label="Main">
+        <a href="#home" data-i18n="nav.home">Home</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="blog.html" data-i18n="nav.blog">Blog</a>
+        <a href="#contact" class="only-mobile" data-i18n="nav.contact">Contact Me</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="lang-toggle" type="button" aria-label="Passer en français">FR</button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn--light nav__cta" data-magnetic data-i18n="nav.contact">Contact Me</a>
+        <button class="icon-btn nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 2. HERO ============ -->
+    <section id="home" class="hero">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__text reveal" data-parallax="0.1">
+          <p class="badge">
+            <span class="avatar">DH</span>
+            <span class="dot"></span>
+            <span data-i18n="badge">Available for freelancing</span>
+            <span aria-hidden="true">·</span>
+            <span><span id="local-time"></span> Nigeria</span>
+          </p>
+          <h1 data-i18n="hero.title" data-split>Transform your creative ideas into reality with expert design solutions</h1>
+          <div class="hero__buttons">
+            <a href="#contact" class="btn btn--accent" data-magnetic><span data-i18n="hero.cta1">Hire Me</span> <span aria-hidden="true">›</span></a>
+            <a href="#about" class="btn btn--dark" data-magnetic><span data-i18n="hero.cta2">Scroll down</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <!-- Two columns of images that scroll in opposite directions -->
+        <div class="hero__gallery" aria-hidden="true" data-parallax="-0.06">
+          <div class="col col--up">
+            <div class="col__track">
+              <img src="images/work-2.svg" alt="" width="800" height="600" /><img src="images/work-4.svg" alt="" width="800" height="600" /><img src="images/work-1.svg" alt="" width="800" height="600" />
+              <img src="images/work-2.svg" alt="" width="800" height="600" /><img src="images/work-4.svg" alt="" width="800" height="600" /><img src="images/work-1.svg" alt="" width="800" height="600" />
+            </div>
+          </div>
+          <div class="col col--down">
+            <div class="col__track">
+              <img src="images/work-6.svg" alt="" width="800" height="600" /><img src="images/work-5.svg" alt="" width="800" height="600" /><img src="images/work-3.svg" alt="" width="800" height="600" />
+              <img src="images/work-6.svg" alt="" width="800" height="600" /><img src="images/work-5.svg" alt="" width="800" height="600" /><img src="images/work-3.svg" alt="" width="800" height="600" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ABOUT ============ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="card about reveal">
+      <div class="about__content">
+        <p class="about__text" data-i18n="about.text">Welcome! I'm Philip, a Creative graphic designer with hands-on freelance experience producing logos, brand identity assets, social media graphics, promotional flyers, and marketing visuals for digital and print communication. Proficient in Adobe Photoshop, Adobe Illustrator, and CorelDRAW, with strengths in typography, layout, visual consistency, and translating client briefs into clear, engaging designs. Comfortable working independently in remote settings, communicating with clients, and refining designs in response to feedback.</p>
+        <div class="stats">
+          <div><strong data-count="45">0</strong><span data-i18n="stat.projects">Projects done</span></div>
+          <div><strong data-count="6">0</strong><span data-i18n="stat.years">Years of experience</span></div>
+          <div><strong data-count="100" data-suffix="%">0</strong><span data-i18n="stat.satisfaction">Client satisfaction</span></div>
+        </div>
+      </div>
+      <img class="about__photo" src="images/passport.png" alt="Portrait of Philip" width="160" height="220" loading="lazy" />
+          <img class="logo about__logo" src="images/logo.png" alt="" />
+    </div>
+  </div>
+</section>
+              
+    <!-- ============ 4. SKILLS ============ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section__head reveal"><h2 data-i18n="skills.title">My skills</h2></div>
+        <div class="skills">
+           <div class="skill reveal" style="--w:95%"><div class="skill__top"><span>Adobe Photoshop</span><span>95%</span></div><div class="bar"><i></i></div></div>
+           <div class="skill reveal" style="--w:95%"><div class="skill__top"><span>CorelDraw</span><span>95%</span></div><div class="bar"><i></i></div></div>
+           <div class="skill reveal" style="--w:70%"><div class="skill__top"><span>Adobe Illustrator</span><span>70%</span></div><div class="bar"><i></i></div></div>
+           <div class="skill reveal" style="--w:70%"><div class="skill__top"><span>UI/UX design (Figma)</span><span>70%</span></div><div class="bar"><i></i></div></div>
+        </div>
+        <div class="tags skills-tags reveal">
+          <span>Accessibility</span><span>Performance</span><span>Creativity</span><span>Advertisement</span><span>Animation</span><span>Branding</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. TOOLS ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 data-i18n="tools.title">Essential tools I use</h2>
+          <p class="muted small" data-i18n="tools.text">Discover the powerful tools and technologies I use to create exceptional, high-performing websites and applications.</p>
+        </div>
+        <div class="tools reveal">
+          <div class="tool"><span class="tool__icon">F</span><div><b>Figma</b><small>Design tool</small></div></div>
+          <div class="tool"><span class="tool__icon">Fr</span><div><b>Framer</b><small>No-code builder</small></div></div>
+          <div class="tool"><span class="tool__icon">Ai</span><div><b>Illustrator</b><small>Design logo</small></div></div>
+          <div class="tool"><span class="tool__icon">N</span><div><b>Notion</b><small>Productivity tool</small></div></div>
+          <div class="tool"><span class="tool__icon">Ga</span><div><b>Google Analytics</b><small>Analytics</small></div></div>
+          <div class="tool"><span class="tool__icon">Tg</span><div><b>Telegram/Whatsapp</b><small>Communication</small></div></div>
+          <div class="tool"><span class="tool__icon">Sl</span><div><b>Slack</b><small>Communication</small></div></div>
+          <div class="tool"><span class="tool__icon">Sk</span><div><b>Adobe Photoshop</b><small>Design</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. PORTFOLIO (filter tabs + tilt/spotlight cards) ============ -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <h2 data-i18n="work.title">My portfolio highlights</h2>
+          <a href="#projects" class="btn btn--accent btn--sm" data-magnetic><span data-i18n="work.all">View all works</span> <span aria-hidden="true">›</span></a>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+          <button type="button" class="chip" data-filter="web" aria-pressed="false" data-i18n="filter.web">Design</button>
+          <button type="button" class="chip" data-filter="mobile" aria-pressed="false" data-i18n="filter.mobile">Branding</button>
+          <button type="button" class="chip" data-filter="branding" aria-pressed="false" data-i18n="filter.branding">Print</button>
+        </div>
+
+        <div class="projects" id="projects">
+          <article class="card project reveal" data-tilt data-spotlight data-category="social">
+            <a class="project__img" href="case-study.html?p=pet-awareness" aria-label="Open Pet Awareness - Carousel"><img src="images/work-1.svg" alt="Pet Awareness - Carousel" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=pet-awareness">Pet Awareness - Carousel</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Social Media Design</span><span>Social Media Advert</span></div>
+              <a href="case-study.html?p=pet-awareness" class="arrow" aria-label="Open Pet Awareness - Carousel">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="branding">
+            <a class="project__img" href="case-study.html?p=helixus" aria-label="Open Helixus - Branding"><img src="images/work-2.svg" alt="Helixus - Branding" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=helixus">Helixus - Branding</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Branding</span><span>Business Advert</span></div>
+              <a href="case-study.html?p=helixus" class="arrow" aria-label="Open Helixus - Branding">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="social">
+            <a class="project__img" href="case-study.html?p=koda" aria-label="Open KODA"><img src="images/work-5.svg" alt="KODA" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=koda">KODA</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Web3</span><span>Design</span></div>
+              <a href="case-study.html?p=koda" class="arrow" aria-label="Open KODA">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="social">
+            <a class="project__img" href="case-study.html?p=adellas-kupcake" aria-label="Open Adella's Kupcake"><img src="images/work-3.svg" alt="Adella's Kupcake" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=adellas-kupcake">Adella's Kupcake</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Social Media Design</span><span>Advertisement</span></div>
+              <a href="case-study.html?p=adellas-kupcake" class="arrow" aria-label="Open Adella's Kupcake">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="print">
+            <a class="project__img" href="case-study.html?p=daddy-wa-foods" aria-label="Open Daddy Wa Foods"><img src="images/work-4.svg" alt="Daddy Wa Foods" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=daddy-wa-foods">Daddy Wa Foods</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Menu</span><span>Advertisement</span></div>
+              <a href="case-study.html?p=daddy-wa-foods" class="arrow" aria-label="Open Daddy Wa Foods">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="social">
+            <a class="project__img" href="case-study.html?p=geescent" aria-label="Open GeeScent"><img src="images/work-6.svg" alt="GeeScent" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=geescent">GeeScent</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Social Media Design</span><span>Advertisement</span></div>
+              <a href="case-study.html?p=geescent" class="arrow" aria-label="Open GeeScent">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="social">
+            <a class="project__img" href="case-study.html?p=dominion-computers" aria-label="Open Dominion Computers"><img src="images/work-7.svg" alt="Dominion Computers" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=dominion-computers">Dominion Computers</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Social Media Design</span><span>Advertisement</span></div>
+              <a href="case-study.html?p=dominion-computers" class="arrow" aria-label="Open Dominion Computers">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="branding">
+            <a class="project__img" href="case-study.html?p=geescents-logo" aria-label="Open GeeScents"><img src="images/work-8.svg" alt="GeeScents" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=geescents-logo">GeeScents</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Logo Design</span><span>Branding</span></div>
+              <a href="case-study.html?p=geescents-logo" class="arrow" aria-label="Open GeeScents">↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal" data-tilt data-spotlight data-category="social">
+            <a class="project__img" href="case-study.html?p=vocal-direction" aria-label="Open Vocal Direction"><img src="images/work-9.svg" alt="Vocal Direction" width="800" height="600" loading="lazy" decoding="async" /></a>
+            <h3><a href="case-study.html?p=vocal-direction">Vocal Direction</a></h3>
+            <div class="project__foot">
+              <div class="tags"><span>Social Media Design</span><span>Advertisement</span></div>
+              <a href="case-study.html?p=vocal-direction" class="arrow" aria-label="Open Vocal Direction">↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. BEFORE / AFTER ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 data-i18n="compare.title">Before / after</h2>
+          <p class="muted small" data-i18n="compare.text">Drag the handle to see a real website redesign.</p>
+        </div>
+        <div class="compare reveal">
+          <img class="compare__after" src="images/after.svg" alt="Website after the redesign" width="1280" height="720" loading="lazy" />
+          <img class="compare__before" src="images/before.svg" alt="Website before the redesign" width="1280" height="720" loading="lazy" />
+          <span class="compare__label compare__label--before">Before</span>
+          <span class="compare__label compare__label--after">After</span>
+          <span class="compare__handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the website before and after the redesign" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. EXPERIENCE TIMELINE + CV ============ -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <h2 data-i18n="exp.title">Experience</h2>
+          <a href="cv.pdf" download class="btn btn--accent btn--sm" data-magnetic><span data-i18n="exp.cv">Download my CV</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="timeline">
+          <div class="tl reveal"><time>2022 – Present</time><h3>Creative Designer </h3><p class="org">Self-employed</p><p>I create impactful visual designs that help brands communicate effectively, build strong identities, and connect with their target audience.</p></div>
+          <div class="tl reveal"><time>Jul, 2024 – Aug, 2024</time><h3>Freelance Graphic Designer </h3><p class="org"> Helixus, Nigeria </p><p>Created visual identity systems and digital design assets, refining concepts to align with project requirements and feedback.</p></div>
+          <div class="tl reveal"><time>Oct, 2024 – Dec, 2024</time><h3>Freelance Graphic Designer </h3><p class="org"> Sautive, Nigeria </p><p>Developed visual identity materials, including logos, colour choices, typography, and supporting brand assets.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. SERVICES / PRICING ============ -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section__head reveal"><h2 data-i18n="services.title">Services</h2></div>
+        <div class="pricing">
+          <article class="card plan reveal" data-spotlight>
+            <h3>Brand Identity Design</h3>
+            <p class="plan__price">From $150</p>
+            <ul><li>1 Logo design</li><li>Brand colour & typography</li><li>Business cards & stationery</li><li>Brand guidelines</li></ul>
+            <a href="#contact" class="btn btn--dark" data-magnetic>Get started</a>
+          </article>
+          <article class="card plan plan--featured reveal" data-spotlight>
+            <span class="plan__tag">Popular</span>
+            <h3>Social Media Design</h3>
+            <p class="plan__price">From $100</p>
+            <ul><li>Social media posts</li><li>Promotional graphics</li><li>Banners & cover designs</li><li>Content design packages</li></ul>
+            <a href="#contact" class="btn btn--accent" data-magnetic>Get started</a>
+          </article>
+          <article class="card plan reveal" data-spotlight>
+            <h3>Custom Design Projects</h3>
+            <p class="plan__price">Let's talk</p>
+            <ul><li>Custom creative solutions</li><li>Complete brand campaigns</li><li>Digital & visual assets</li><li>Ongoing design support</li></ul>
+            <a href="#contact" class="btn btn--dark" data-magnetic>Get a quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. TESTIMONIALS ============ -->
+    <section id="reviews" class="section">
+      <div class="container"><h2 class="reveal" data-i18n="reviews.title">What our customers say</h2></div>
+
+      <div class="marquee">
+        <div class="marquee__row marquee__row--left">
+          <div class="marquee__track" data-source>
+            <blockquote class="card review"><div class="stars">★★★★★</div><p>Your Name's experience is unparalleled, he creates designs that not only impress, but also enhance our presence.</p><footer><span class="avatar">KM</span><div><b>Kathryn Murphy</b><small>Rocambolesc</small></div></footer></blockquote>
+            <blockquote class="card review"><div class="stars">★★★★★</div><p>A visionary designer who turns our concepts into digital wonders that resonate with our audience.</p><footer><span class="avatar">LA</span><div><b>Leslie Alexander</b><small>Cresca</small></div></footer></blockquote>
+            <blockquote class="card review"><div class="stars">★★★★★</div><p>The work of the team transformed our website and truly elevated our brand. Highly recommended.</p><footer><span class="avatar">JW</span><div><b>Jenny Wilson</b><small>Northwind</small></div></footer></blockquote>
+          </div>
+        </div>
+        <div class="marquee__row marquee__row--right">
+          <div class="marquee__track" data-source>
+            <blockquote class="card review"><div class="stars">★★★★★</div><p>We are delighted with the work: innovative solutions, impeccable design and flawless cooperation throughout the project.</p><footer><span class="avatar">RF</span><div><b>Robert Fox</b><small>GreenVita</small></div></footer></blockquote>
+            <blockquote class="card review"><div class="stars">★★★★★</div><p>A talented designer who is collaborative, responsive, and has created a website that perfectly reflects our brand.</p><footer><span class="avatar">DR</span><div><b>Dianne Russell</b><small>Shunka</small></div></footer></blockquote>
+            <blockquote class="card review"><div class="stars">★★★★★</div><p>Effective project management and great attention to detail have led to outstanding results.</p><footer><span class="avatar">CH</span><div><b>Cody Hawkins</b><small>Lumio</small></div></footer></blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <div class="reveal">
+          <h2 data-i18n="contact.title">Contact me for collaboration</h2>
+          <p class="muted small" data-i18n="contact.text">Reach out today to discuss your project needs and start collaborating on something amazing!</p>
+          <div class="contact__cta">
+            <!-- Replace the Calendly address with your own booking page -->
+            <a href="https://calendly.com/your-username" target="_blank" rel="noopener" class="btn btn--dark btn--sm" data-magnetic><span data-i18n="contact.call">Book a call</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="socials">
+            <a href="https://www.instagram.com/philipomale1/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://www.pinterest.com/philip_omale01/" target="_blank" rel="noopener" aria-label="Pinterest">Pi</a>
+            <a href="https://www.behance.net/philipomalee" target="_blank" rel="noopener" aria-label="Behance">Be</a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="form reveal" novalidate>
+          <div class="form__row">
+            <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required /></label>
+            <label>Email<input type="email" name="email" placeholder="you@email.com" autocomplete="email" required /></label>
+          </div>
+          <label>Message<textarea name="message" rows="5" placeholder="Message" required></textarea></label>
+          <!-- Spam trap: real people never see or fill this field -->
+          <label class="trap" aria-hidden="true">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit" class="btn btn--accent btn--block" data-magnetic><span data-i18n="form.submit">Submit</span></button>
+          <p id="form-status" class="form__status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 12. FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h2 data-i18n="footer.title">Let's work together today!</h2>
+        <a href="#contact" class="btn btn--accent btn--sm" data-magnetic><span data-i18n="footer.cta">Start project</span> <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="footer__cols">
+        <div><h4>Product</h4><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="blog.html">Blog</a><a href="#contact">Contact me</a></div>
+        <div><h4>Socials</h4><a href="https://www.instagram.com/philipomale1/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a><a href="https://www.pinterest.com/philip_omale01/" target="_blank" rel="noopener" aria-label="Pinterest">Pinterest</a><a href="https://www.behance.net/philipomalee" target="_blank" rel="noopener" aria-label="Behance">Behance</a></div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+     <img class="logo" src="images/logo.png" alt="" width="22" height="22" />
+      <small class="muted">© <span id="year"></span> Dominion Hub. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Floating buttons: WhatsApp (put your number in international format, no + or spaces) and back-to-top -->
+  <a class="fab fab--wa" href="https://wa.me/2349076817542?text=Hello%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+  </a>
+  <button class="fab fab--top" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <!-- Smooth scrolling library (optional: if it fails to load, normal scrolling is used) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/home.js"></script>
+</body>
+</html>
